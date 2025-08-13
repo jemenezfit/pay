@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment methods</title>
+<style>
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #878585;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 500px;
+    margin: auto;
+    background: #7e7c7c;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+
+  .logo {
+    max-width: 150px;
+    margin-bottom: 20px;
+  }
+
+  select {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #000000;
+    font-size: 16px;
+  }
+
+  .payment-options {
+    text-align: right;
+  }
+
+  .payment-option {
+    display: flex;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid transparent;
+  }
+
+  .payment-option:hover {
+    background: #e8e8e8;
+    border-color: #ccc;
+  }
+
+  .payment-option img {
+    width: 40px;
+    height: auto;
+    margin-left: 10px;
+  }
+
+  input[type="radio"] {
+    margin-left: 10px;
+  }
+
+  button {
+    background: #000;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  button:hover {
+    background: #333;
+  }
+
+  .whatsapp-btn {
+    background: #25D366;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .whatsapp-btn:hover {
+    background: #1ebe5b;
+  }
+
+  /* Media Queries لتعديل التصميم على الموبايل */
+  @media (max-width: 600px) {
+    .container {
+      width: 90%;
+      padding: 15px;
+    }
+
+    .logo {
+      max-width: 120px;
+    }
+
+    select, button, .whatsapp-btn {
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    .payment-option {
+      flex-direction: row;
+      padding: 10px;
+    }
+
+    .payment-option img {
+      width: 35px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img src="new.png" alt="شعار" class="logo">
+  <h1>اختر الباقة</h1>
+  <select id="package">
+    <option value="شهريه 850ج">شهريه 850ج</option>
+    <option value="سنويه 3000ج">سنويه 3000ج</option>
+    <option value="عرض الصحاب 1500ج">عرض الصحاب 1500ج</option>
+  </select>
+
+  <h3>اختر طريقة الدفع:</h3>
+  <div class="payment-options">
+    <label class="payment-option">
+      <input type="radio" name="payment" value="vodafone">
+      <img src="vodafone.jpeg" alt="Vodafone Cash"> فودافون كاش
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="instapay">
+      <img src="instapay.png" alt="InstaPay"> إنستا باي
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="etisalat">
+      <img src="etisalat.png" alt="Etisalat Cash"> اتصالات كاش
+    </label>
+  </div>
+
+  <p>اختار وسيلة الدفع المناسبة ليك , ادفع بيها , وخد سكرين للمعامله وابعتوا لينا مع اسمك والايميل</p>
+  <button onclick="submitPayment()">إتمام الدفع</button>
+  <button class="whatsapp-btn" onclick="sendWhatsApp()">إرسال الفاتورة على واتساب</button>
+</div>
+
+<script>
+function submitPayment() {
+  let packageSelected = document.getElementById("package").value;
+  let paymentSelected = document.querySelector('input[name="payment"]:checked');
+
+  if (!packageSelected) {
+    alert("من فضلك اختر الباقة");
+    return;
+  }
+  if (!paymentSelected) {
+    alert("من فضلك اختر طريقة الدفع");
+    return;
+  }
+
+  // روابط الدفع
+  let instapayLink = "https://ipn.eg/S/ziadprime/instapay/3fXCyn";
+  let etisalatLink = "https://flous.page.link/PxYv";
+  let vodafoneLink = "http://vf.eg/vfcash?id=mt&qrId=isXIEX";
+
+  // تحويل اسم الباقة لصيغة URL
+  let packageParam = encodeURIComponent(packageSelected);
+
+  if (paymentSelected.value === "instapay") {
+    window.open(instapayLink + "?package=" + packageParam, "_blank");
+    return;
+  }
+
+  if (paymentSelected.value === "etisalat") {
+    window.open(etisalatLink + "?package=" + packageParam, "_blank");
+    return;
+  }
+
+  if (paymentSelected.value === "vodafone") {
+    window.open(vodafoneLink + "&package=" + packageParam, "_blank");
+    return;
+  }
+
+  alert("تم اختيار الباقة: " + packageSelected + "\nوطريقة الدفع: " + paymentSelected.value);
+}
+
+function sendWhatsApp() {
+  let packageSelected = document.getElementById("package").value;
+  let paymentSelected = document.querySelector('input[name="payment"]:checked');
+
+  let phoneNumber = "201146239234"; // رقمك على واتساب بدون +
+  let message = "مرحباً، لقد قمت بالدفع لباقه: " + packageSelected + 
+                (paymentSelected ? " عن طريق " + paymentSelected.value : "") + 
+                ".\nهذه هي صورة الفاتورة:";
+
+  let url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+</script>
+
+<footer>
+  <span class="footer">
+    جميع الحقوق محفوظه لجهاز حمايه المستهلك 2025
+  </span>
+</footer>
+
+</body>
+</html>
